@@ -20,7 +20,7 @@ public class AvroGenericListener {
             topics = "${app.kafka.topic}",
             groupId = "${spring.kafka.consumer.group-id}"
     )
-    public void consume(final ConsumerRecord<GenericRecord, GenericRecord> record) {
+    public void consume(ConsumerRecord<GenericRecord, GenericRecord> record) {
         GenericRecord value = record.value();
         if (value == null) {
             return;
